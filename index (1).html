@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09152d" id="theme-color-meta">
+<meta name="description" content="SMWexcoop — aventura cooperativa, multiplayer online e personagens personalizados.">
+<meta name="color-scheme" content="dark light">
+<title>SMWexcoop — Play Together</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;--accent:#ffd84d;--accent-strong:#e9b900;--blue:#477fe8;--purple:#7b69d9;--green:#299a6a;--radius:22px;--wrap:1120px;}
+html[data-theme="dark"]{color-scheme:dark;--bg:#071225;--bg2:#0c1d38;--surface:rgba(17,36,66,.82);--surface-solid:#102442;--surface-soft:rgba(255,255,255,.045);--text:#f4f7ff;--muted:#aebdd4;--muted2:#8295b1;--line:rgba(196,216,245,.14);--header:rgba(6,17,35,.82);--hero-glow:rgba(44,105,190,.24);--shadow:0 22px 70px rgba(0,0,0,.28);--star-opacity:.62;}
+html[data-theme="light"]{color-scheme:light;--bg:#f4f7fc;--bg2:#eaf0fa;--surface:rgba(255,255,255,.88);--surface-solid:#fff;--surface-soft:rgba(31,61,106,.045);--text:#17243b;--muted:#52627a;--muted2:#71809a;--line:rgba(35,61,99,.14);--header:rgba(248,250,255,.86);--hero-glow:rgba(72,125,218,.14);--shadow:0 22px 70px rgba(38,61,100,.12);--star-opacity:.24;}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;min-width:320px;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .25s,color .25s}a{color:inherit}button,select{font:inherit}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% -8%,var(--hero-glow),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg) 62%)}
+#stars{position:absolute;inset:0;overflow:hidden}.star{position:absolute;top:-70px;width:var(--size);height:var(--size);object-fit:contain;opacity:calc(var(--alpha)*var(--star-opacity));animation:fall var(--time) linear var(--delay) infinite;image-rendering:pixelated}@keyframes fall{from{transform:translate3d(0,-10vh,0) rotate(0)}to{transform:translate3d(var(--drift),115vh,0) rotate(160deg)}}
+.container{width:min(var(--wrap),calc(100% - 44px));margin-inline:auto}.site-header{position:sticky;top:0;z-index:20;background:var(--header);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:22px;font-weight:950;letter-spacing:-1.1px;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:var(--accent);color:#17243b;box-shadow:0 4px 0 #9d8126;font-weight:1000}.brand em{font-style:normal;color:var(--accent-strong)}html[data-theme="dark"] .brand em{color:var(--accent)}
+.header-actions{display:flex;align-items:center;gap:12px}.desktop-nav{display:flex;align-items:center;gap:25px;margin-left:auto}.desktop-nav a{color:var(--muted);font-size:12px;font-weight:850;letter-spacing:.09em;text-decoration:none;transition:color .18s}.desktop-nav a:hover{color:var(--accent-strong)}.setting-control{display:grid;gap:5px;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}.control{min-height:38px;border:1px solid var(--line);border-radius:11px;background:var(--surface-soft);color:var(--text);padding:0 11px;font-size:12px;font-weight:800;cursor:pointer}.control:hover{border-color:var(--blue)}.setting-control select{min-width:112px}.setting-control.language-setting select{min-width:148px}.menu-btn{display:none;min-height:40px;min-width:42px;border:1px solid var(--line);border-radius:11px;background:var(--surface-soft);color:var(--text);font-size:20px;cursor:pointer}
+.hero{position:relative;min-height:600px;display:grid;place-items:center;text-align:center;padding:90px 0 85px}.hero-content{max-width:850px}.mushroom{display:block;width:clamp(72px,9vw,104px);height:auto;object-fit:contain;image-rendering:pixelated;margin:0 auto 25px;filter:drop-shadow(0 9px 0 rgba(0,0,0,.18));animation:bob 3.8s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:var(--surface-soft);color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.status-dot{width:8px;height:8px;border-radius:50%;background:#35bd79;box-shadow:0 0 0 4px rgba(53,189,121,.13)}h1{margin:25px 0 18px;font-size:clamp(42px,7.5vw,88px);line-height:.98;letter-spacing:-.065em;font-weight:1000}h1 .accent{color:var(--accent-strong)}html[data-theme="dark"] h1 .accent{color:var(--accent)}.lead{max-width:700px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.75}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:32px 0 22px}.btn{min-height:51px;padding:0 21px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:950;letter-spacing:.045em;transition:transform .18s,box-shadow .18s,border-color .18s}.btn:hover{transform:translateY(-3px)}.btn-primary{background:var(--accent);color:#1d2a42;box-shadow:0 5px 0 #a98c24}.btn-primary:hover{box-shadow:0 7px 0 #a98c24}.btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--line)}.btn-discord{background:#5865f2;color:white;border:1px solid #7f89ff;box-shadow:0 5px 0 #3946bf}.hero-note{font-size:12px;color:var(--muted2)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:44px auto 0;max-width:560px}.stat{padding:17px 12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}.stat strong{display:block;font-size:22px;letter-spacing:-.04em}.stat span{display:block;margin-top:4px;color:var(--muted);font-size:11px;font-weight:750}
+.section{padding:74px 0}.section-head{max-width:700px;margin-bottom:27px}.section-kicker{margin:0 0 10px;color:var(--accent-strong);font-size:11px;font-weight:950;letter-spacing:.16em;text-transform:uppercase}.section h2{margin:0;font-size:clamp(29px,4vw,43px);letter-spacing:-.045em;line-height:1.08}.section-intro{margin:13px 0 0;color:var(--muted);line-height:1.7}.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{padding:27px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}.panel p{color:var(--muted);line-height:1.8;margin:0}.mini-list{display:grid;gap:13px}.mini-item{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}.mini-icon{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:11px;background:var(--surface-soft);font-size:17px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);min-height:188px;transition:transform .2s,border-color .2s}.feature:hover{transform:translateY(-4px);border-color:rgba(71,127,232,.55)}.feature-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--surface-soft);font-size:21px;margin-bottom:18px}.feature h3{font-size:16px;margin:0 0 8px}.feature p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+.roadmap{display:grid;grid-template-columns:1fr 1fr;gap:15px}.roadmap-card{padding:23px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}.roadmap-card h3{margin:0 0 15px;font-size:16px}.roadmap-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}.roadmap-list li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;line-height:1.5}.check{color:#249b68;font-weight:1000}.planned{color:#c28a19;font-weight:1000}
+.coming-soon-panel{display:flex;align-items:center;gap:20px;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.coming-soon-icon{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:17px;background:var(--surface-soft);font-size:28px}
+.coming-soon-copy{min-width:0}.coming-soon-badge{display:inline-flex;align-items:center;border:1px solid rgba(194,138,25,.32);border-radius:999px;padding:6px 10px;color:var(--accent-strong);font-size:10px;font-weight:950;letter-spacing:.12em;text-transform:uppercase}
+html[data-theme="dark"] .coming-soon-badge{color:var(--accent)}.coming-soon-copy h3{margin:11px 0 6px;font-size:20px}.coming-soon-copy p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
+@media(max-width:700px){.coming-soon-panel{align-items:flex-start;padding:22px;gap:15px}.coming-soon-icon{flex-basis:48px;width:48px;height:48px;border-radius:14px;font-size:23px}}
+
+
+.netplay-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.netplay-point{display:flex;align-items:flex-start;gap:14px;min-height:142px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.netplay-point-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:var(--surface-soft);font-size:21px}
+.netplay-point h3{margin:2px 0 7px;font-size:15px}
+.netplay-point p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+@media(max-width:760px){.netplay-info{grid-template-columns:1fr}.netplay-point{min-height:0}}
+.community{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px;border-radius:var(--radius);background:linear-gradient(120deg,rgba(88,101,242,.16),rgba(71,127,232,.08)),var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.community-copy h2{margin:0 0 8px;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em}.community-copy p{margin:0;color:var(--muted);line-height:1.65}.community-actions{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--muted2);font-size:12px}.footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.footer-brand{font-weight:950;color:var(--text);font-size:16px}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:var(--muted);text-decoration:none}.footer-links a:hover{color:var(--accent-strong)}.disclaimer{max-width:740px;margin:18px 0 0;line-height:1.65;color:var(--muted2)}
+.mobile-nav{display:none}
+@media(max-width:1100px){.desktop-nav{gap:12px}.desktop-nav a{font-size:10px;letter-spacing:.06em}}
+@media(max-width:900px){.desktop-nav{gap:10px}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.container{width:min(var(--wrap),calc(100% - 32px))}.header-inner{min-height:68px;flex-wrap:wrap;gap:8px}.brand{font-size:19px}.brand-mark{width:35px;height:35px}.desktop-nav{display:none}.menu-btn{display:inline-grid;place-items:center}.header-actions{gap:6px}.control{padding:0 8px}.setting-control select{min-width:0;width:100%}.setting-control.language-setting{flex:1;min-width:135px}.setting-control.theme-setting{flex:0 0 118px}.header-actions{width:100%;justify-content:flex-end;gap:9px;padding-bottom:8px}.mobile-nav{display:none;flex:0 0 100%;padding:8px 0 15px;border-top:1px solid var(--line)}.mobile-nav.open{display:grid}.mobile-nav a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:12px;font-weight:850;letter-spacing:.08em;text-decoration:none;color:var(--muted)}.hero{min-height:auto;padding:68px 0 64px}.hero-content{max-width:620px}.stats{gap:8px;margin-top:32px}.stat{padding:14px 8px}.stat strong{font-size:18px}.stat span{font-size:10px}.section{padding:56px 0}.about-grid,.roadmap{grid-template-columns:1fr}.panel{padding:22px}.community{align-items:flex-start;flex-direction:column;padding:24px}.community-actions{width:100%}.community-actions .btn{flex:1}.footer-inner{flex-direction:column}.feature-grid{gap:10px}.feature{padding:18px;min-height:175px}}
+@media(max-width:420px){.feature-grid{grid-template-columns:1fr}.setting-control{font-size:9px}.setting-control.language-setting{min-width:118px}.setting-control.theme-setting{flex-basis:98px}.header-actions{gap:6px}.control{font-size:11px;padding:0 8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.star,.mushroom{animation:none}.btn,.feature{transition:none}}
+</style>
+</head>
+<body>
+<div id="ambient" aria-hidden="true"><div id="stars"></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="SMWexcoop início" data-i18n-aria="brandHomeLabel"><span class="brand-mark">S</span><span>SMW<em>ex</em>coop</span></a>
+    <nav class="desktop-nav" aria-label="Navegação principal" data-i18n-aria="navMainLabel">
+      <a href="#about" data-i18n="navAbout">SOBRE</a><a href="#features" data-i18n="navFeatures">RECURSOS</a><a href="#netplay" data-i18n="navNetplay">MULTIPLAYER</a><a href="#mods" data-i18n="navMods">(Em breve) Mods</a><a href="#dynos" data-i18n="navDynos">(Em breve) Dynos</a><a href="#download" data-i18n="navDownload">DOWNLOAD</a><a href="#community" data-i18n="navCommunity">COMUNIDADE</a>
+    </nav>
+    <div class="header-actions">
+      <label class="setting-control theme-setting">
+        <span data-i18n="themeLabel">Tema</span>
+        <select class="control" id="theme-select">
+          <option value="system" data-i18n="themeSystem">Sistema</option>
+          <option value="light" data-i18n="themeLight">Claro</option>
+          <option value="dark" data-i18n="themeDark">Escuro</option>
+        </select>
+      </label>
+      <label class="setting-control language-setting">
+        <span data-i18n="languageLabel">Idioma</span>
+        <select class="control" id="language-select">
+          <option value="system" data-i18n="languageSystem">Automático (sistema)</option>
+          <option value="pt-BR" data-i18n="languagePortuguese">Português</option>
+          <option value="en" data-i18n="languageEnglish">English</option>
+        </select>
+      </label>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" data-i18n-aria="menuOpenLabel" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel" data-i18n-aria="navMobileLabel">
+      <a href="#about" data-i18n="navAbout">SOBRE</a><a href="#features" data-i18n="navFeatures">RECURSOS</a><a href="#netplay" data-i18n="navNetplay">MULTIPLAYER</a><a href="#mods" data-i18n="navMods">(Em breve) Mods</a><a href="#dynos" data-i18n="navDynos">(Em breve) Dynos</a><a href="#download" data-i18n="navDownload">DOWNLOAD</a><a href="#community" data-i18n="navCommunity">COMUNIDADE</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-content">
+      <img class="mushroom" src="data:image/png;base64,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AABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIu5sA+Bhz2gCutJYNAP8ZALiEF1gAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKSN2+22zXBmPx5GAPg2a9kAgN81pw3gQuP5NMIhL7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEgTsAAAAABIE7AAAAAASBOwAAAAAEi7m4A/sZYNeL85bQAAAPCDvMACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACBNwAIAAAAgTcACAAAAIE3AAgAAACDtboIXrGUDcAY/w5w2AADA//a6MWxwyAssAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADSBCwAAAAA0gQsAAAAANIELAAAAADS7iYA4KfNaYNTa9kA8N2O30HgEl5gAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQdjfBC+a0wam1bIAzCM4gAAC8hRdYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlYAAAAAKQJWAAAAACkCVgAAAAApAlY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AACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgDQBCwAAAIA0AQsAAACANAELAAAAgLRhArjcNsHhUNtUAABvvRAOV0L3Z/gMXmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJAmYAEAAACQJmABAAAAkCZgAQAAAJA2TAB8kG0CAAB3QuD3eIEFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAECagAUAAABAmoAFAAAAQJqABQAAAEDaP6/PV5EDiPZHAAAAAElFTkSuQmCC" alt="Pixel mushroom decoration">
+      <div class="eyebrow"><span class="status-dot"></span><span data-i18n="heroEyebrow">BETA DISPONÍVEL</span></div>
+      <h1><span data-i18n="heroTitle1">JOGAR JUNTO</span><br><span class="accent" data-i18n="heroTitle2">É MELHOR.</span></h1>
+      <p class="lead" data-i18n="heroLead">Descubra o SMWexcoop, uma experiência cooperativa baseada em Super Mario World. Jogue online, escolha seu personagem e acompanhe o desenvolvimento do projeto.</p>
+      <div class="actions" id="download">
+        <a class="btn btn-primary" href="https://github.com/RafaFoxyGamer/SMWexcoop/releases/tag/BETA" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↓</span><span data-i18n="downloadBtn">BAIXAR BETA</span></a>
+        <a class="btn btn-secondary" href="https://github.com/RafaFoxyGamer/SMWexcoop/releases/tag/BETA" target="_blank" rel="noopener noreferrer"><span data-i18n="githubBtn">VER NO GITHUB</span><span aria-hidden="true">↗</span></a>
+        <a class="btn btn-discord" href="https://discord.gg/HCKQfzJr94" target="_blank" rel="noopener noreferrer"><span data-i18n="discordBtn">ENTRAR NO DISCORD</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="hero-note" data-i18n="heroNote">Projeto em desenvolvimento • Beta pública</p>
+      <div class="stats" aria-label="Project status">
+        <div class="stat"><strong data-i18n="statOneValue">4 jogadores</strong><span data-i18n="statOneLabel">Limite atual da Beta</span></div>
+        <div class="stat"><strong data-i18n="statTwoValue">3 personagens</strong><span data-i18n="statTwoLabel">Mario, Luigi e Toad</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head"><p class="section-kicker" data-i18n="aboutKicker">SOBRE O PROJETO</p><h2 data-i18n="aboutTitle">Um clássico, uma nova forma de jogar.</h2><p class="section-intro" data-i18n="aboutIntro">SMWexcoop é um projeto comunitário focado em levar a experiência cooperativa e online a uma nova dimensão.</p></div>
+      <div class="about-grid">
+        <div class="panel"><p data-i18n="aboutBody">Reúna seus amigos, escolha seu personagem e explore as fases em conjunto. O projeto continua em desenvolvimento e a versão Beta ajuda a identificar problemas, melhorar a estabilidade e orientar as próximas atualizações.</p></div>
+        <div class="panel mini-list">
+          <div class="mini-item"><span class="mini-icon">🎮</span><span data-i18n="aboutItem1">Partidas cooperativas</span></div>
+          <div class="mini-item"><span class="mini-icon">🌐</span><span data-i18n="aboutItem2">Multiplayer online com amigos</span></div>
+          <div class="mini-item"><span class="mini-icon">⭐</span><span data-i18n="aboutItem3">Personagens personalizados</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head"><p class="section-kicker" data-i18n="featuresKicker">RECURSOS</p><h2 data-i18n="featuresTitle">Feito para jogar em equipe.</h2><p class="section-intro" data-i18n="featuresIntro">Conheça os principais recursos disponíveis na Beta.</p></div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">👥</div><h3 data-i18n="feature1Title">Co-op Multiplayer</h3><p data-i18n="feature1Body">Jogue em equipe e compartilhe a aventura com outros jogadores.</p></article>
+        <article class="feature"><div class="feature-icon">🌐</div><h3 data-i18n="feature2Title">Multiplayer online</h3><p data-i18n="feature2Body">Encontre amigos e participe de partidas online.</p></article>
+        <article class="feature"><div class="feature-icon">⭐</div><h3 data-i18n="feature3Title">Personagens personalizados</h3><p data-i18n="feature3Body">Escolha entre Mario, Luigi e Toad.</p></article>
+        <article class="feature"><div class="feature-icon">🎮</div><h3 data-i18n="feature4Title">Até 4 jogadores na Beta</h3><p data-i18n="feature4Body">O limite público atual é de quatro jogadores, priorizando estabilidade.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="netplay">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="netplayKicker">MULTIPLAYER</p>
+        <h2 data-i18n="netplayTitle">Jogue com seus amigos.</h2>
+        <p class="section-intro" data-i18n="netplayIntro">Reúna seus amigos, escolha seu personagem e explore as fases de Super Mario World em equipe.</p>
+      </div>
+      <div class="netplay-info">
+        <article class="netplay-point">
+          <span class="netplay-point-icon" aria-hidden="true">🎮</span>
+          <div><h3 data-i18n="netplayPoint1Title">Aventura cooperativa</h3><p data-i18n="netplayPoint1Body">Trabalhe em equipe e compartilhe cada fase com seus amigos.</p></div>
+        </article>
+        <article class="netplay-point">
+          <span class="netplay-point-icon" aria-hidden="true">⭐</span>
+          <div><h3 data-i18n="netplayPoint2Title">Escolha seu personagem</h3><p data-i18n="netplayPoint2Body">Jogue como Mario, Luigi ou Toad.</p></div>
+        </article>
+        <article class="netplay-point">
+          <span class="netplay-point-icon" aria-hidden="true">👥</span>
+          <div><h3 data-i18n="netplayPoint3Title">Até 4 jogadores</h3><p data-i18n="netplayPoint3Body">Chame seus amigos para jogar juntos na Beta.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="roadmap">
+    <div class="container">
+      <div class="section-head"><p class="section-kicker" data-i18n="roadmapKicker">PRÓXIMOS PASSOS</p><h2 data-i18n="roadmapTitle">O projeto continua evoluindo.</h2><p class="section-intro" data-i18n="roadmapIntro">Acompanhe o que está disponível e o que está planejado para o futuro.</p></div>
+      <div class="roadmap">
+        <div class="roadmap-card"><h3 data-i18n="availableTitle">Disponível na Beta</h3><ul class="roadmap-list"><li><span class="check">✓</span><span data-i18n="available1">Multiplayer cooperativo</span></li><li><span class="check">✓</span><span data-i18n="available2">Multiplayer online</span></li><li><span class="check">✓</span><span data-i18n="available3">Mario, Luigi e Toad</span></li><li><span class="check">✓</span><span data-i18n="available4">Limite atual de 4 jogadores</span></li></ul></div>
+        <div class="roadmap-card"><h3 data-i18n="plannedTitle">Planejado</h3><ul class="roadmap-list"><li><span class="planned">○</span><span data-i18n="planned1">Suporte para até 8 jogadores</span></li><li><span class="planned">○</span><span data-i18n="planned2">Mais estabilidade e menos lag nas partidas online</span></li><li><span class="planned">○</span><span data-i18n="planned3">Melhorias no multiplayer</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="mods">
+    <div class="container">
+      <div class="section-head"><p class="section-kicker" data-i18n="modsKicker">(EM BREVE) · MODS</p><h2 data-i18n="modsTitle">Mods</h2><p class="section-intro" data-i18n="modsIntro">Uma área dedicada aos mods do SMWexcoop. Novidades aparecerão aqui em breve.</p></div>
+      <article class="coming-soon-panel">
+        <span class="coming-soon-icon" aria-hidden="true">🧩</span>
+        <div class="coming-soon-copy"><span class="coming-soon-badge" data-i18n="comingSoon">Em breve</span><h3 data-i18n="modsCardTitle">Mods do SMWexcoop</h3><p data-i18n="modsCardBody">Esta seção será usada para apresentar e organizar os mods relacionados ao projeto.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="dynos">
+    <div class="container">
+      <div class="section-head"><p class="section-kicker" data-i18n="dynosKicker">(EM BREVE) · DYNOS</p><h2 data-i18n="dynosTitle">Dynos</h2><p class="section-intro" data-i18n="dynosIntro">Uma área própria para os Dynos do projeto. Mais detalhes serão adicionados futuramente.</p></div>
+      <article class="coming-soon-panel">
+        <span class="coming-soon-icon" aria-hidden="true">⚙️</span>
+        <div class="coming-soon-copy"><span class="coming-soon-badge" data-i18n="comingSoon">Em breve</span><h3 data-i18n="dynosCardTitle">Dynos do SMWexcoop</h3><p data-i18n="dynosCardBody">Esta seção receberá informações e conteúdos relacionados aos Dynos.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="community">
+    <div class="container">
+      <div class="community">
+        <div class="community-copy"><p class="section-kicker" data-i18n="communityKicker">FAÇA PARTE</p><h2 data-i18n="communityTitle">Entre para a comunidade.</h2><p data-i18n="communityBody">Acompanhe novidades, encontre jogadores, compartilhe suas criações e reporte problemas da Beta.</p></div>
+        <div class="community-actions"><a class="btn btn-discord" href="https://discord.gg/HCKQfzJr94" target="_blank" rel="noopener noreferrer"><span data-i18n="communityDiscord">ENTRAR NO DISCORD</span><span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="https://github.com/RafaFoxyGamer/SMWexcoop/releases/tag/BETA" target="_blank" rel="noopener noreferrer"><span data-i18n="communityGithub">GITHUB</span><span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-inner"><div><div class="footer-brand">SMWexcoop</div><div data-i18n="footerTag">Jogar junto é melhor.</div></div><div class="footer-links"><a href="https://github.com/RafaFoxyGamer/SMWexcoop/releases/tag/BETA" target="_blank" rel="noopener noreferrer" data-i18n="footerDownload">Download</a><a href="https://github.com/RafaFoxyGamer/SMWexcoop/releases/tag/BETA" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://discord.gg/HCKQfzJr94" target="_blank" rel="noopener noreferrer">Discord</a></div></div>
+    <p class="disclaimer" data-i18n="disclaimer">SMWexcoop é um projeto de fãs não oficial, não afiliado, endossado ou patrocinado pela Nintendo. Super Mario World, seus personagens e marcas relacionadas pertencem aos respectivos titulares. O projeto não inclui uma ROM do jogo.</p>
+    <p class="disclaimer">© <span id="year"></span> SMWexcoop. <span data-i18n="footerRights">Projeto comunitário.</span></p>
+  </div>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const STORAGE = { languageMode: 'smwexcoop-site-language-mode', theme: 'smwexcoop-site-theme' };
+  const translations = {
+    'pt-BR': {
+      pageTitle:'SMWexcoop — Jogar Junto', description:'SMWexcoop — aventura cooperativa, multiplayer online e personagens personalizados.',
+      navAbout:'SOBRE',navFeatures:'RECURSOS',navNetplay:'MULTIPLAYER',navDownload:'DOWNLOAD',navCommunity:'COMUNIDADE',navMods:'(Em breve) Mods',navDynos:'(Em breve) Dynos',
+      themeLabel:'Tema',themeSystem:'Sistema',themeLight:'Claro',themeDark:'Escuro',languageLabel:'Idioma',languageSystem:'Automático (sistema)',languagePortuguese:'Português',languageEnglish:'Inglês',navMainLabel:'Navegação principal',navMobileLabel:'Navegação móvel',brandHomeLabel:'SMWexcoop início',menuOpenLabel:'Abrir menu',menuCloseLabel:'Fechar menu',
+      heroEyebrow:'BETA DISPONÍVEL',heroTitle1:'JOGAR JUNTO',heroTitle2:'É MELHOR.',heroLead:'Descubra o SMWexcoop, uma experiência cooperativa baseada em Super Mario World. Jogue online, escolha seu personagem e acompanhe o desenvolvimento do projeto.',downloadBtn:'BAIXAR BETA',githubBtn:'VER NO GITHUB',discordBtn:'ENTRAR NO DISCORD',heroNote:'Projeto em desenvolvimento • Beta pública',
+      statOneValue:'4 jogadores',statOneLabel:'Limite atual da Beta',statTwoValue:'3 personagens',statTwoLabel:'Mario, Luigi e Toad',
+            languageSelectorLabel:'Opções de idioma',languageAutoLabel:'Usar idioma do sistema',languagePortugueseLabel:'Usar português',languageEnglishLabel:'Use English',netplayKicker:'MULTIPLAYER',netplayTitle:'Jogue com seus amigos.',netplayIntro:'Reúna seus amigos, escolha seu personagem e explore as fases de Super Mario World em equipe.',netplayPoint1Title:'Aventura cooperativa',netplayPoint1Body:'Trabalhe em equipe e compartilhe cada fase com seus amigos.',netplayPoint2Title:'Escolha seu personagem',netplayPoint2Body:'Jogue como Mario, Luigi ou Toad.',netplayPoint3Title:'Até 4 jogadores',netplayPoint3Body:'Chame seus amigos para jogar juntos na Beta.',aboutKicker:'SOBRE O PROJETO',aboutTitle:'Um clássico, uma nova forma de jogar.',aboutIntro:'SMWexcoop é um projeto comunitário focado em levar a experiência cooperativa e online a uma nova dimensão.',aboutBody:'Reúna seus amigos, escolha seu personagem e explore as fases em conjunto. O projeto continua em desenvolvimento e a versão Beta ajuda a identificar problemas, melhorar a estabilidade e orientar as próximas atualizações.',aboutItem1:'Partidas cooperativas',aboutItem2:'Multiplayer online com amigos',aboutItem3:'Personagens personalizados',
+      featuresKicker:'RECURSOS',featuresTitle:'Feito para jogar em equipe.',featuresIntro:'Conheça os principais recursos disponíveis na Beta.',feature1Title:'Multiplayer cooperativo',feature1Body:'Jogue em equipe e compartilhe a aventura com outros jogadores.',feature2Title:'Multiplayer online',feature2Body:'Encontre amigos e participe de aventuras cooperativas online.',feature3Title:'Personagens personalizados',feature3Body:'Escolha entre Mario, Luigi e Toad.',feature4Title:'Até 4 jogadores na Beta',feature4Body:'O limite público atual é de quatro jogadores, priorizando estabilidade.',
+      modsKicker:'(EM BREVE) · MODS',modsTitle:'Mods',modsIntro:'Uma área dedicada aos mods do SMWexcoop. Novidades aparecerão aqui em breve.',comingSoon:'Em breve',modsCardTitle:'Mods do SMWexcoop',modsCardBody:'Esta seção será usada para apresentar e organizar os mods relacionados ao projeto.',dynosKicker:'(EM BREVE) · DYNOS',dynosTitle:'Dynos',dynosIntro:'Uma área própria para os Dynos do projeto. Mais detalhes serão adicionados futuramente.',dynosCardTitle:'Dynos do SMWexcoop',dynosCardBody:'Esta seção receberá informações e conteúdos relacionados aos Dynos.',roadmapKicker:'PRÓXIMOS PASSOS',roadmapTitle:'O projeto continua evoluindo.',roadmapIntro:'Acompanhe o que está disponível e o que está planejado para o futuro.',availableTitle:'Disponível na Beta',available1:'Multiplayer cooperativo',available2:'Multiplayer online',available3:'Mario, Luigi e Toad',available4:'Limite atual de 4 jogadores',plannedTitle:'Planejado',planned1:'Suporte para até 8 jogadores',planned2:'Mais estabilidade e menos lag nas partidas online',planned3:'Melhorias no multiplayer',
+      communityKicker:'FAÇA PARTE',communityTitle:'Entre para a comunidade.',communityBody:'Acompanhe novidades, encontre jogadores, compartilhe suas criações e reporte problemas da Beta.',communityDiscord:'ENTRAR NO DISCORD',communityGithub:'GITHUB',footerTag:'Jogar junto é melhor.',footerDownload:'Download',disclaimer:'SMWexcoop é um projeto de fãs não oficial, não afiliado, endossado ou patrocinado pela Nintendo. Super Mario World, seus personagens e marcas relacionadas pertencem aos respectivos titulares. O projeto não inclui uma ROM do jogo.',footerRights:'Projeto comunitário.'
+    },
+    en: {
+      pageTitle:'SMWexcoop — Play Together',description:'SMWexcoop — cooperative adventures, online multiplayer, and custom characters.',
+      navAbout:'ABOUT',navFeatures:'FEATURES',navNetplay:'MULTIPLAYER',navDownload:'DOWNLOAD',navCommunity:'COMMUNITY',navMods:'(Coming Soon) Mods',navDynos:'(Coming Soon) Dynos',
+      themeLabel:'Theme',themeSystem:'System',themeLight:'Light',themeDark:'Dark',languageLabel:'Language',languageSystem:'Automatic (system)',languagePortuguese:'Portuguese',languageEnglish:'English',navMainLabel:'Main navigation',navMobileLabel:'Mobile navigation',brandHomeLabel:'SMWexcoop home',menuOpenLabel:'Open menu',menuCloseLabel:'Close menu',
+      heroEyebrow:'BETA AVAILABLE',heroTitle1:'PLAYING TOGETHER',heroTitle2:'IS BETTER.',heroLead:'Discover SMWexcoop, a cooperative experience based on Super Mario World. Play online, choose your character, and follow the project’s development.',downloadBtn:'DOWNLOAD BETA',githubBtn:'VIEW ON GITHUB',discordBtn:'JOIN DISCORD',heroNote:'In development • Public Beta',
+      statOneValue:'4 players',statOneLabel:'Current Beta limit',statTwoValue:'3 characters',statTwoLabel:'Mario, Luigi & Toad',
+            languageSelectorLabel:'Language options',languageAutoLabel:'Use system language',languagePortugueseLabel:'Use Portuguese',languageEnglishLabel:'Use English',netplayKicker:'MULTIPLAYER',netplayTitle:'Play with your friends.',netplayIntro:'Team up with your friends, choose your character, and explore Super Mario World levels together.',netplayPoint1Title:'Co-op adventure',netplayPoint1Body:'Work as a team and share every level with your friends.',netplayPoint2Title:'Choose your character',netplayPoint2Body:'Play as Mario, Luigi, or Toad.',netplayPoint3Title:'Up to 4 players',netplayPoint3Body:'Invite your friends to play together in the Beta.',aboutKicker:'ABOUT THE PROJECT',aboutTitle:'A classic, a new way to play.',aboutIntro:'SMWexcoop is a community project focused on bringing cooperative and online play to a new level.',aboutBody:'Get your friends together, choose your character, and explore levels as a team. The project is still in development, and the Beta helps identify issues, improve stability, and guide future updates.',aboutItem1:'Cooperative matches',aboutItem2:'Online multiplayer with friends',aboutItem3:'Custom characters',
+      featuresKicker:'FEATURES',featuresTitle:'Made for playing together.',featuresIntro:'Explore the main features available in the Beta.',feature1Title:'Co-op Multiplayer',feature1Body:'Team up and share the adventure with other players.',feature2Title:'Online Multiplayer',feature2Body:'Find friends and enjoy cooperative adventures online.',feature3Title:'Custom Characters',feature3Body:'Choose between Mario, Luigi, and Toad.',feature4Title:'Up to 4 Beta Players',feature4Body:'The current public limit is four players, prioritizing stability.',
+      modsKicker:'(COMING SOON) · MODS',modsTitle:'Mods',modsIntro:'A dedicated area for SMWexcoop mods. Updates will appear here soon.',comingSoon:'Coming Soon',modsCardTitle:'SMWexcoop Mods',modsCardBody:'This section will be used to showcase and organize mods related to the project.',dynosKicker:'(COMING SOON) · DYNOS',dynosTitle:'Dynos',dynosIntro:'A dedicated area for the project’s Dynos. More details will be added in the future.',dynosCardTitle:'SMWexcoop Dynos',dynosCardBody:'This section will feature information and content related to Dynos.',roadmapKicker:'WHAT’S NEXT',roadmapTitle:'The project keeps evolving.',roadmapIntro:'See what is available now and what is planned for the future.',availableTitle:'Available in the Beta',available1:'Co-op Multiplayer',available2:'Online multiplayer',available3:'Mario, Luigi, and Toad',available4:'Current limit: 4 players',plannedTitle:'Planned',planned1:'Support for up to 8 players',planned2:'Better stability and less lag in online matches',planned3:'Multiplayer improvements',
+      communityKicker:'JOIN US',communityTitle:'Become part of the community.',communityBody:'Follow news, find players, share your creations, and report Beta issues.',communityDiscord:'JOIN DISCORD',communityGithub:'GITHUB',footerTag:'Playing together is better.',footerDownload:'Download',disclaimer:'SMWexcoop is an unofficial fan project and is not affiliated with, endorsed, or sponsored by Nintendo. Super Mario World, its characters, and related trademarks belong to their respective owners. This project does not include a game ROM.',footerRights:'Community project.'
+    }
+  };
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+  const safeGet = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const safeSet = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
+  const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  function detectSystemLanguage() {
+    const preferences = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (const preference of preferences) {
+      const code = String(preference).toLowerCase();
+      if (code.startsWith('pt')) return 'pt-BR';
+      if (code.startsWith('en')) return 'en';
+    }
+    return 'en';
+  }
+  let languageMode = safeGet(STORAGE.languageMode) || 'system';
+  if (!['system', 'pt-BR', 'en'].includes(languageMode)) languageMode = 'system';
+  let language = languageMode === 'system' ? detectSystemLanguage() : languageMode;
+  let themeMode = safeGet(STORAGE.theme) || 'system';
+  if (!['system','light','dark'].includes(themeMode)) themeMode = 'system';
+
+  function applyTheme() {
+    const actual = themeMode === 'system' ? (systemDark && systemDark.matches ? 'dark' : 'light') : themeMode;
+    document.documentElement.dataset.theme = actual;
+    $('#theme-select').value = themeMode;
+    $('#theme-color-meta').setAttribute('content', actual === 'dark' ? '#09152d' : '#f4f7fc');
+  }
+  function applyLanguage() {
+    const dict = translations[language];
+    document.documentElement.lang = language;
+    document.title = dict.pageTitle;
+    $('meta[name="description"]').setAttribute('content', dict.description);
+    $$('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (Object.prototype.hasOwnProperty.call(dict,key)) el.textContent = dict[key];
+    });
+    $$('[data-i18n-aria]').forEach(el => {
+      const key = el.dataset.i18nAria;
+      if (Object.prototype.hasOwnProperty.call(dict, key)) el.setAttribute('aria-label', dict[key]);
+    });
+    const menuButton = $('.menu-btn');
+    const mobileMenu = $('#mobile-nav');
+    if (menuButton && mobileMenu) {
+      menuButton.setAttribute('aria-label', mobileMenu.classList.contains('open') ? dict.menuCloseLabel : dict.menuOpenLabel);
+    }
+    $('#language-select').value = languageMode;
+  }
+  $('#language-select').addEventListener('change', event => {
+    languageMode = event.target.value;
+    if (languageMode === 'system') {
+      try { localStorage.removeItem(STORAGE.languageMode); } catch {}
+      language = detectSystemLanguage();
+    } else {
+      safeSet(STORAGE.languageMode, languageMode);
+      language = languageMode;
+    }
+    applyLanguage();
+  });
+  window.addEventListener('languagechange', () => {
+    if (languageMode === 'system') {
+      language = detectSystemLanguage();
+      applyLanguage();
+    }
+  });
+  $('#theme-select').addEventListener('change', event => { themeMode = event.target.value; safeSet(STORAGE.theme,themeMode); applyTheme(); });
+  if (systemDark) systemDark.addEventListener('change', () => { if (themeMode === 'system') applyTheme(); });
+  applyLanguage(); applyTheme();
+
+  const menu = $('.menu-btn'), nav = $('#mobile-nav');
+  function closeMenu(){ nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label', translations[language].menuOpenLabel); }
+  menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded',String(open)); menu.setAttribute('aria-label',open ? translations[language].menuCloseLabel : translations[language].menuOpenLabel); });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click',closeMenu));
+  document.addEventListener('click',event => { if (!nav.contains(event.target) && !menu.contains(event.target)) closeMenu(); });
+  document.addEventListener('keydown',event => { if (event.key === 'Escape') closeMenu(); });
+  $('#year').textContent = new Date().getFullYear();
+
+
+  const starImage = 'data:image/webp;base64,UklGRpAAAABXRUJQVlA4TIQAAAAv0UAvEBcw6vM/YfMfgAe3bSQ5Ujub36lyJr970WnuYYU5hzUi+j8BelNCeRdsYAesDOD2M5SVwEazm4PmdHNzgB3g5sg2SXBPgaKhySVtMCpA45NLEtxVJxRNzqwNPDhgFQC3m+FusA0l9ailDeDOuw1cU6t5A7htOyDdHjV44znXFoc=';
+  const field = $('#stars');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    const count = window.innerWidth < 700 ? 13 : 23;
+    for (let i=0;i<count;i++) {
+      const star=document.createElement('img'); star.className='star'; star.src=starImage; star.alt='';
+      star.style.left=(Math.random()*100)+'%';
+      star.style.setProperty('--size',(14+Math.random()*22)+'px');
+      star.style.setProperty('--time',(16+Math.random()*20)+'s');
+      star.style.setProperty('--delay',(-Math.random()*30)+'s');
+      star.style.setProperty('--drift',(-55+Math.random()*110)+'px');
+      star.style.setProperty('--alpha',(.25+Math.random()*.55));
+      field.appendChild(star);
+    }
+  }
+})();
+</script>
+</body>
+</html>
